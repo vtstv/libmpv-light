@@ -1,0 +1,27 @@
+# Copyright (c) Murr http://github.com/vtstv
+82f0f2814b3c3465979d52096cdbd399e9f5def79c1601fd87a4962b7e962a12  mingw-w64-clang-x86_64-brotli-1.2.1-2-any.pkg.tar.zst
+bee14f4d52c1d58b59a17eb8953f1f4361689798d15709966a3d35ef7ce52dcf  mingw-w64-clang-x86_64-bzip2-1.0.8-4-any.pkg.tar.zst
+f72b54181e73ad3141aeb1d5db2a7ff5be8579127b18b70ff65c9c4bd70bed64  mingw-w64-clang-x86_64-dav1d-1.5.5-1-any.pkg.tar.zst
+38c999cf1512d5b32cbb95943d2a537e7c180ec2d3a29e8e7f69e868e1fd709c  mingw-w64-clang-x86_64-expat-2.11.0-1-any.pkg.tar.zst
+77c2e7002f06cd21316cfcfceee6531be7ed53e1941037ffc804b05b217be0de  mingw-w64-clang-x86_64-fontconfig-2.18.4-1-any.pkg.tar.zst
+8ed71c4dd4d7b1f99b53ed2c3cf29516a7f0a60006c9d28b0af3e10f8a2c0c3f  mingw-w64-clang-x86_64-freetype-2.15.0-1-any.pkg.tar.zst
+662f476dfb0b41106f038fc0b90608ef4cb274454702c3016266d0b4b67c84ce  mingw-w64-clang-x86_64-fribidi-1.0.18-1-any.pkg.tar.zst
+6f22a64727816c9d9c8289bac9493a3c50691da678de22489d0545114568bb90  mingw-w64-clang-x86_64-gettext-runtime-1.0-1-any.pkg.tar.zst
+b4af5d5708ba219f52a310e58f438861ed2cac0d989a83abc1e81c509e0a32c1  mingw-w64-clang-x86_64-glslang-16.7.0-1-any.pkg.tar.zst
+1933e839670e5c94084c2f7ec7a9c1a6c47c3cac5992a610d2dd2af0a006ad3e  mingw-w64-clang-x86_64-graphite2-1.3.15-1-any.pkg.tar.zst
+ef8721ec92c68a7e5e6853f99f4254afbb6b2694be30d54c3b3ff5aad5cbc029  mingw-w64-clang-x86_64-harfbuzz-15.2.0-2-any.pkg.tar.zst
+57a0d8898da033ce2802fb9e2e7ec2cf6a88b04d4d669791e69f1836c11ec093  mingw-w64-clang-x86_64-lcms2-2.20-1-any.pkg.tar.zst
+1ecb22b1db0e2a58e6ba4f19a846ba812accbabf1493b67deb74c9ac3db18053  mingw-w64-clang-x86_64-libass-0.17.5-1-any.pkg.tar.zst
+ee12d3507cb418ed4292dcceb12daf69788aea498918f26a0ad72927e4a90962  mingw-w64-clang-x86_64-libdovi-3.4.0-1-any.pkg.tar.zst
+8d16ca846553838f36ea4098dc543e0261bc248f77228d6765f3419a2dfd48da  mingw-w64-clang-x86_64-libiconv-1.19.1-1-any.pkg.tar.zst
+125a17004d5070090404b77b66018f69250d38e0efd57c936ebd2422b0f46819  mingw-w64-clang-x86_64-libplacebo-7.387.0-1-any.pkg.tar.zst
+eea741fa4751aed64b8b2b45aec8b6107b2ef11c43293c2d326924fee82f07b2  mingw-w64-clang-x86_64-libpng-1.6.59-2-any.pkg.tar.zst
+910376ad7aa4c89a5ec637373394a4ded936b41066890a9708b38f01697cb861  mingw-w64-clang-x86_64-libunibreak-7.0-1-any.pkg.tar.zst
+10fecf310113c94e1c318b54a42647b58d6d9df4cfa5673de56a5a7ad1f7af18  mingw-w64-clang-x86_64-libxml2-2.15.4-3-any.pkg.tar.zst
+f19ce2c465f8f7df38012d56afc647398ff876038ee14ca124b272c289d263d8  mingw-w64-clang-x86_64-shaderc-2026.5-1-any.pkg.tar.zst
+dc08bcd57c782c5b5b3e80e5aa7b1df7511d921b4b3ed8fe3bfd84e0f86a2ee9  mingw-w64-clang-x86_64-spirv-cross-1~1.4.370.0-1-any.pkg.tar.zst
+7ff3886ee9582a6d7ae9e3e8f3126703557f205f69d5c112e1ddd77474421e7d  mingw-w64-clang-x86_64-spirv-headers-2~1.4.370.0-1-any.pkg.tar.zst
+0d2001fb1f5563fbd1b1c0282527f6f1c2b6046e379e9df15009914bd28e641b  mingw-w64-clang-x86_64-spirv-tools-3~1.4.370.0-1-any.pkg.tar.zst
+52f7e68f31e976e714856c514da6ad778a2961477caa520be31e6288508a6b6b  mingw-w64-clang-x86_64-uchardet-0.0.8-2-any.pkg.tar.zst
+ed7e0a87a3292d1665a1c41202d1227679e85bf80aca40b9ad653e0de1a95113  mingw-w64-clang-x86_64-vulkan-headers-1~1.4.370.0-1-any.pkg.tar.zst
+7aa94952f051c8fc18af1d0eb893f29935fba83fc9f1a5dc7714e77ad64dac0d  mingw-w64-clang-x86_64-zlib-1.4-3-any.pkg.tar.zst
