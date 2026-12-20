@@ -1,222 +1,112 @@
-![mpv logo](https://raw.githubusercontent.com/mpv-player/mpv.io/master/source/images/mpv-logo-128.png)
+<!-- Copyright (c) Murr http://github.com/vtstv -->
+
+# libmpv Light
+
+**A Windows x64 build of libmpv for embedded IPTV players.** One DLL provides
+network playback, hardware decoding, GPU rendering, audio, subtitles and PNG
+screenshots. The measured build is **38.34 MB**, a **68.90% reduction** from the reference DLL.
+
+[Build from source](#build-from-source) · [Integration](#integration) · [Verification](#verification) · [Upstream README](README.upstream.md)
+
+| Windows x64 runtime | DLL size | MiB |
+| --- | ---: | ---: |
+| [General-purpose reference build](https://github.com/shinchiro/mpv-winbuild-cmake/releases/tag/20261210) | 123,267,584 bytes | 117.56 |
+| **libmpv Light** | **38,342,144 bytes** | **36.57** |
+| **Saved** | **84,925,440 bytes** | **80.99** |
+
+The Light result was measured at [`841f8f9`](https://github.com/vtstv/libmpv-light/commit/841f8f98da7a5cb2defb9f246a20ebb3d7f48fc9).
+The comparison uses the uncompressed `libmpv-2.dll` files. The reference is
+`mpv-dev-x86_64-20261210-git-afd386480c.7z`. The builds use different mpv
+revisions. These figures measure disk space only. RAM use, CPU load and startup
+time depend on the host application and workload.
+
+## What changed
+
+This fork adds a Windows build profile to [mpv v0.42.0](https://github.com/mpv-player/mpv/tree/v0.42.0).
+The upstream C sources and [libmpv client API](include/mpv/client.h) are unchanged.
+The profile selects the features and dependencies that go into the DLL.
+
+| Component | Build choices |
+| --- | --- |
+| mpv | Build the shared client library without the standalone player, man pages, Lua, JavaScript or the built-in on-screen controller. |
+| FFmpeg 8.1.4 | Keep native playback decoders and demuxers, add dav1d and libxml2, and omit command-line tools and capture devices. Limit encoders and muxers to the [explicit allowlist](iptv/build.sh). |
+| Video | Use D3D11, D3D11VA, DXVA2, libplacebo, shaderc and SPIRV-Cross. Keep GPU shaders and software decoding. Omit OpenGL and Vulkan output backends. |
+| Network | Use Windows SChannel for TLS. Include HLS, DASH, HTTP(S), RTSP, RTMP and UDP support. |
+| Audio and text | Keep WASAPI, libass, FreeType, HarfBuzz, FriBidi, iconv and uchardet. |
+| Linking | Link third-party dependencies statically, optimize for size, discard unused sections, fold identical code and strip symbols. Windows system DLLs remain external. |
+
+Choose this profile when the host draws its own controls and uses D3D11.
+Applications that require scripting, other graphics APIs, capture or general
+transcoding should use a full build or adjust the profile.
+
+## Build from source
+
+Use Ubuntu 24.04 x86-64 or WSL 2. Run the following in a Bash shell with Git,
+GCC, Make, pkg-config, NASM, Perl, curl, tar, xz-utils and Python 3.12 with
+`venv` installed. Keep the build directory on the Linux filesystem.
+
+```bash
+git clone https://github.com/vtstv/libmpv-light.git
+cd libmpv-light
+python3 -m venv "$HOME/.venvs/libmpv-light"
+source "$HOME/.venvs/libmpv-light/bin/activate"
+python -m pip install meson==1.12.1 ninja==1.13.2 zstandard==0.26.0
+JOBS=8 bash iptv/build.sh
+(cd out/windows-x64 && sha256sum -c libmpv.sha256)
+```
+
+The [build script](iptv/build.sh) exports mpv from the current Git commit.
+Commit local changes to mpv before rebuilding. The [fetcher](iptv/fetch.py)
+checks SHA-256 digests for LLVM-MinGW, FFmpeg and the [pinned MSYS2 packages](iptv/msys.lock).
+It unpacks the toolchain and libraries into a private work directory under
+`$HOME`. The script prints that directory and retains the configure and
+compiler logs there. Set `JOBS` to control parallelism.
+
+| File under `out/windows-x64/` | Purpose |
+| --- | --- |
+| `libmpv-2.dll` | Runtime for the 64-bit Windows host |
+| `libmpv.sha256` | Checksum of the local build |
+| `imports.txt` | Direct DLL imports for dependency review |
+| `source-revision.txt` | Git commit used to build mpv |
+
+The build stops if the stripped DLL exceeds **50,000,000 bytes**. Toolchain
+paths and build environments can affect the output hash. Use the checksum
+generated with your own build to verify copies.
+
+## Integration
+
+1. Place `libmpv-2.dll` beside the x64 host executable. Keep a backup of the
+   previous DLL for comparison.
+2. Select `vo=gpu-next`, `gpu-api=d3d11` and `hwdec=auto-safe`. Check
+   `hwdec-current` during playback to identify the active decoder.
+3. Skip `osc` if the host owns playback controls. A host supporting both builds
+   can accept `MPV_ERROR_OPTION_NOT_FOUND` specifically when disabling `osc`.
+   Keep error handling for all other initialization failures.
+4. Use `video-format` and `audio-codec-name` for short codec identifiers.
+   Descriptive codec strings can be empty in size-optimized FFmpeg builds.
+
+## Verification
+
+The IPTV host was tested with this build profile on Windows x64.
+
+| Test | Coverage |
+| --- | --- |
+| Streaming | Local HLS and DASH over HTTP, public HLS over HTTPS |
+| Video | H.264, HEVC, VP9, AV1 and MPEG-2. D3D11VA confirmed for H.264 at 720p. |
+| Audio and subtitles | AAC, AC-3, E-AC-3, MP3 and Opus decoding, embedded SubRip track discovery |
+| Player | Seeking, PNG screenshots, fullscreen transitions, channel switching and multi-view playback |
+
+RTSP, RTMP and UDP were enabled at build time. Live provider interoperability
+for these protocols remains unverified. Review `imports.txt` before deployment
+and test the streams and GPU drivers used by your application.
 
-# mpv
+## Upstream and licensing
 
+Based on [mpv-player/mpv](https://github.com/mpv-player/mpv) at
+[`b0841e8`](https://github.com/mpv-player/mpv/commit/b0841e8c4d156b8403dc1876c4cbd9011eb583f3).
+See the [original documentation](README.upstream.md), [copyright notices](Copyright)
+and [GPL license](LICENSE.GPL). This profile uses mpv's default GPL configuration.
+The repository contains source and build instructions. Review the licenses and
+source distribution requirements of all linked dependencies before distributing binaries.
 
-* [External links](#external-links)
-* [Overview](#overview)
-* [System requirements](#system-requirements)
-* [Downloads](#downloads)
-* [Changelog](#changelog)
-* [Compilation](#compilation)
-* [Release cycle](#release-cycle)
-* [Bug reports](#bug-reports)
-* [Contributing](#contributing)
-* [License](#license)
-* [Contact](#contact)
-
-
-## External links
-
-
-* [Wiki](https://github.com/mpv-player/mpv/wiki)
-* [User Scripts](https://github.com/mpv-player/mpv/wiki/User-Scripts)
-* [FAQ][FAQ]
-* [Manual](https://mpv.io/manual/master/)
-
-
-## Overview
-
-
-**mpv** is a free (as in freedom) media player for the command line. It supports
-a wide variety of media file formats, audio and video codecs, and subtitle types.
-
-There is a [FAQ][FAQ].
-
-Releases can be found on the [release list][releases].
-
-## System requirements
-
-- A not too ancient Linux (usually, only the latest releases of distributions
-  are actively supported), Windows 10 1607 or later, or macOS 10.15 or later.
-- A somewhat capable CPU. Hardware decoding might help if the CPU is too slow to
-  decode video in realtime, but must be explicitly enabled with the `--hwdec`
-  option.
-- A not too crappy GPU. mpv's focus is not on power-efficient playback on
-  embedded or integrated GPUs (for example, hardware decoding is not even
-  enabled by default). Low power GPUs may cause issues like tearing, stutter,
-  etc. On such GPUs, it's recommended to use `--profile=fast` for smooth playback.
-  The main video output uses shaders for video rendering and scaling,
-  rather than GPU fixed function hardware. On Windows, you might want to make
-  sure the graphics drivers are current. In some cases, ancient fallback video
-  output methods can help (such as `--vo=xv` on Linux), but this use is not
-  recommended or supported.
-
-mpv does not go out of its way to break on older hardware or old, unsupported
-operating systems, but development is not done with them in mind. Keeping
-compatibility with such setups is not guaranteed. If things work, consider it
-a happy accident.
-
-## Downloads
-
-
-For semi-official builds and third-party packages please see
-[mpv.io/installation](https://mpv.io/installation/).
-
-## Changelog
-
-
-There is no complete changelog; however, changes to the player core interface
-are listed in the [interface changelog][interface-changes].
-
-Changes to the C API are documented in the [client API changelog][api-changes].
-
-The [release list][releases] has a summary of most of the important changes
-on every release.
-
-Changes to the default key bindings are indicated in
-[restore-old-bindings.conf][restore-old-bindings].
-
-Changes to the default OSC bindings are indicated in
-[restore-osc-bindings.conf][restore-osc-bindings].
-
-## Compilation
-
-
-Compiling with full features requires development files for several
-external libraries. Mpv requires [meson](https://mesonbuild.com/index.html)
-to build. Meson can be obtained from your distro or PyPI.
-
-After creating your build directory (e.g. `meson setup build`), you can view a list
-of all the build options via `meson configure build`. You could also just simply
-look at the `meson_options.txt` file. Logs are stored in `meson-logs` within
-your build directory.
-
-Example:
-
-    meson setup build
-    meson compile -C build
-    meson install -C build
-
-For libplacebo, meson can use a git check out as a subproject for a convenient
-way to compile mpv if a sufficient libplacebo version is not easily available
-in the build environment. It will be statically linked with mpv. Example:
-
-    mkdir -p subprojects
-    git clone https://code.videolan.org/videolan/libplacebo.git --depth=1 --recursive subprojects/libplacebo
-
-Essential dependencies (incomplete list):
-
-- gcc or clang
-- X development headers (xlib, xrandr, xext, xscrnsaver, xpresent, libvdpau,
-  libGL, GLX, EGL, xv, ...)
-- Audio output development headers (libasound/ALSA, pulseaudio)
-- FFmpeg libraries (libavutil libavcodec libavformat libswscale libavfilter
-  and either libswresample or libavresample)
-- libplacebo
-- zlib
-- iconv (normally provided by the system libc)
-- libass (OSD, OSC, text subtitles)
-- Lua (optional, required for the OSC pseudo-GUI and youtube-dl integration)
-- libjpeg (optional, used for screenshots only)
-- uchardet (optional, for subtitle charset detection)
-- nvdec and vaapi libraries for hardware decoding on Linux (optional)
-
-Libass dependencies (when building libass):
-
-- gcc or clang, nasm on x86 and x86_64
-- fribidi, freetype, fontconfig development headers (for libass)
-- harfbuzz (required for correct rendering of combining characters, particularly
-  for correct rendering of non-English text on macOS, and Arabic/Indic scripts on
-  any platform)
-
-FFmpeg dependencies (when building FFmpeg):
-
-- gcc or clang, nasm on x86 and x86_64
-- OpenSSL or GnuTLS (have to be explicitly enabled when compiling FFmpeg)
-- libx264/libmp3lame/libfdk-aac if you want to use encoding (have to be
-  explicitly enabled when compiling FFmpeg)
-- For native DASH playback, FFmpeg needs to be built with --enable-libxml2
-  (although there are security implications, and DASH support has lots of bugs).
-- AV1 decoding support requires dav1d.
-- For good nvidia support on Linux, make sure nv-codec-headers is installed
-  and can be found by configure.
-
-Most of the above libraries are available in suitable versions on normal
-Linux distributions. For ease of compiling the latest git master of everything,
-you may wish to use the separately available build wrapper ([mpv-build][mpv-build])
-which first compiles FFmpeg libraries and libass, and then compiles the player
-statically linked against those.
-
-If you want to build a Windows binary, see [Windows compilation][windows_compilation].
-
-
-## Release cycle
-
-Once or twice a year, a release is cut off from the current development state
-and is assigned a 0.X.0 version number. No further maintenance is done, except
-in the event of security issues.
-
-The goal of releases is to make Linux distributions happy. Linux distributions
-are also expected to apply their own patches in case of bugs.
-
-Releases other than the latest release are unsupported and unmaintained.
-
-See the [release policy document][release-policy] for more information.
-
-## Bug reports
-
-
-Please use the [issue tracker][issue-tracker] provided by GitHub to send us bug
-reports or feature requests. Follow the template's instructions or the issue
-will likely be ignored or closed as invalid.
-
-Questions can be asked in the [discussions][discussions] or on IRC (see
-[Contact](#Contact) below).
-
-## Contributing
-
-
-Please read [contribute.md][contribute.md].
-
-For small changes you can just send us pull requests through GitHub. For bigger
-changes come and talk to us on IRC before you start working on them. It will
-make code review easier for both parties later on.
-
-You can check [the wiki](https://github.com/mpv-player/mpv/wiki/Stuff-to-do)
-or the [issue tracker](https://github.com/mpv-player/mpv/issues?q=is%3Aopen+is%3Aissue+label%3Ameta%3Afeature-request)
-for ideas on what you could contribute with.
-
-## License
-
-GPLv2 "or later" by default, LGPLv2.1 "or later" with `-Dgpl=false`.
-See [details.](https://github.com/mpv-player/mpv/blob/master/Copyright)
-
-## History
-
-This software is based on the MPlayer project. Before mpv existed as a project,
-the code base was briefly developed under the mplayer2 project. For details,
-see the [FAQ][FAQ].
-
-## Contact
-
-
-Most activity happens on the IRC channel and the GitHub issue tracker.
-
-- **GitHub issue tracker**: [issue tracker][issue-tracker] (report bugs here)
-- **Discussions**: [discussions][discussions]
-- **User IRC Channel**: `#mpv` on `irc.libera.chat`
-- **Developer IRC Channel**: `#mpv-devel` on `irc.libera.chat`
-
-[FAQ]: https://github.com/mpv-player/mpv/wiki/FAQ
-[releases]: https://github.com/mpv-player/mpv/releases
-[mpv-build]: https://github.com/mpv-player/mpv-build
-[issue-tracker]:  https://github.com/mpv-player/mpv/issues
-[discussions]: https://github.com/mpv-player/mpv/discussions
-[release-policy]: https://github.com/mpv-player/mpv/blob/master/DOCS/release-policy.md
-[windows_compilation]: https://github.com/mpv-player/mpv/blob/master/DOCS/compile-windows.md
-[interface-changes]: https://github.com/mpv-player/mpv/blob/master/DOCS/interface-changes.rst
-[api-changes]: https://github.com/mpv-player/mpv/blob/master/DOCS/client-api-changes.rst
-[restore-old-bindings]: https://github.com/mpv-player/mpv/blob/master/etc/restore-old-bindings.conf
-[restore-osc-bindings]: https://github.com/mpv-player/mpv/blob/master/etc/restore-osc-bindings.conf
-[contribute.md]: https://github.com/mpv-player/mpv/blob/master/DOCS/contribute.md
+Windows IPTV build profile © [Murr](http://github.com/vtstv).
