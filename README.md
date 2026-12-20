@@ -49,6 +49,9 @@ transcoding should use a full build or adjust the profile.
 
 ## Build from source
 
+Maintainers and AI agents should start with the [build and release guide](iptv/RELEASING.md)
+for the size reductions, dependency updates, regression checks and publication steps.
+
 Use Ubuntu 24.04 x86-64 or WSL 2. Run the following in a Bash shell with Git,
 GCC, Make, pkg-config, NASM, Perl, curl, tar, xz-utils and Python 3.12 with
 `venv` installed. Keep the build directory on the Linux filesystem.
