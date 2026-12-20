@@ -1,0 +1,27 @@
+# Copyright (c) Murr http://github.com/vtstv
+44b8240951571f703c4429b4742374dc4eb389f94351cc223efa8edd56deb304  mingw-w64-brotli-1.2.1-2.src.tar.zst
+fd9360917314d1cbccb3cb15ed8450d1e56b8a9f733b606504aba52c52159e54  mingw-w64-bzip2-1.0.8-4.src.tar.zst
+6d1b95af045758d4266ed0accd97a1822b12dd98ed9df1fb5ae19f07c0fb18e5  mingw-w64-dav1d-1.5.5-1.src.tar.zst
+afc302f73fc25cde665ba49ab43f266d7943a86f57016bb7ac52e42548aca8ec  mingw-w64-expat-2.11.0-1.src.tar.zst
+7168fb268671f92ab62864302aaec737c93dbeff514509c31dbff38a717745b6  mingw-w64-fontconfig-2.18.4-1.src.tar.zst
+2f09c60b72bd249642d055aa5a34edf2577392e592415f3f4730dd37990b47ad  mingw-w64-freetype-2.15.0-1.src.tar.zst
+7cd0b6290516a7d61b1508d79c18d2661170a0e3189582ded99bd9879cc159b2  mingw-w64-fribidi-1.0.18-1.src.tar.zst
+cca0d0c8f60353faccc5ad40405240014e4a7ccc8b1c6ca9f4626aef3097d26e  mingw-w64-gettext-1.0-1.src.tar.zst
+4cb0713403415d3ea667ca663ab011c1efd50442eeff56d79a1e5aed42268e0d  mingw-w64-glslang-16.7.0-1.src.tar.zst
+eb76ce274c68ea6bad0883144c21e44a803ec94fed9dc0f6584feb0a8415a1d6  mingw-w64-graphite2-1.3.15-1.src.tar.zst
+a5ff55d653dd78984b9db8d9bbd970909588d349985b0f18a34d2bcff1331640  mingw-w64-harfbuzz-15.2.0-2.src.tar.zst
+bd64f180388f8389be37b6c1191b8f8d4d624affed963fc453c0fe2a3700d942  mingw-w64-lcms2-2.20-1.src.tar.zst
+4a68edae2c1454ffcf7cf0a6fccf6930c876caa5fe2422cdb0b34d1fc0f5fb03  mingw-w64-libass-0.17.5-1.src.tar.zst
+50e7303249bd57b9bb543e87e5de4b6331d744b22d2d26861bc8968ee60a70a3  mingw-w64-libdovi-3.4.0-1.src.tar.zst
+ed46bb1b524ad9bd9d843091bf7b18ab23e5cd21fef6de743c8c943bdc11dabe  mingw-w64-libiconv-1.19.1-1.src.tar.zst
+524698cf028391134e1ce199fe47ebbefb4e26b2d4cb68273365448103031942  mingw-w64-libplacebo-7.387.0-1.src.tar.zst
+7f7c029d119427fe7b36be8a79228f831062bedadee1f49c9e0919fe6d7a459a  mingw-w64-libpng-1.6.59-2.src.tar.zst
+3d51ed18b20deb475c6947ea8fdabb7d6107962e2e6e690de90e5227537728ad  mingw-w64-libunibreak-7.0-1.src.tar.zst
+a92f2956c25bf7250bb0271dad267fdc142d7c46b932664497c381f68136bba2  mingw-w64-libxml2-2.15.4-3.src.tar.zst
+7770057cc1e661530b2dc3be1ba70c154c80cfcac882f97b29a4a86dffd032e9  mingw-w64-shaderc-2026.5-1.src.tar.zst
+7c1f460768dbb3adc9ad714e753ca3939fca4d3c53a44e30767a7c65a0d1f7c8  mingw-w64-spirv-cross-1~1.4.370.0-1.src.tar.zst
+c8f8087435e293fcdaf07219b7f51bb92112916c274cf346d178fbd38d7a6fe5  mingw-w64-spirv-headers-2~1.4.370.0-1.src.tar.zst
+3077f8a82e78ff3930175fb7286c6dd5635406b3be0e9d98317ec63e388415ef  mingw-w64-spirv-tools-3~1.4.370.0-1.src.tar.zst
+6c2636d95eb9b74a248469eb142da431d5b6543ca107fc08f196c73cd81a577c  mingw-w64-uchardet-0.0.8-2.src.tar.zst
+9007d4bda525e7516f3b5206807e78bfdac0dd00c98b5b1cd16fb9eae6d18c87  mingw-w64-vulkan-headers-1~1.4.370.0-1.src.tar.zst
+eb1622b2b3d51f1f9e9ad763a681338730a2a2b8c1adafdd4f3a5bd5388dca65  mingw-w64-zlib-1.4-3.src.tar.zst

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Copyright (c) Murr http://github.com/vtstv
 set -euo pipefail
+trap 'tail -n 25 "$work"/*.log >&2 || true' ERR
 repo=$(cd "$(dirname "$0")/.." && pwd)
 destination="$repo/out/windows-x64"
 mkdir -p "$destination"
@@ -93,4 +94,5 @@ llvm-objdump -p libmpv-2.dll | grep 'DLL Name' | tee imports.txt
 test "$(stat -c%s libmpv-2.dll)" -le 50000000
 cp libmpv-2.dll imports.txt source-revision.txt "$destination/"
 sha256sum libmpv-2.dll > "$destination/libmpv.sha256"
+python3 "$repo/iptv/package.py" "$work"
 echo "Output: $destination"

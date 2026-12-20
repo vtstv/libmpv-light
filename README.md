@@ -6,6 +6,14 @@
 network playback, hardware decoding, GPU rendering, audio, subtitles and PNG
 screenshots. The measured build is **38.34 MB**, a **68.90% reduction** from the reference DLL.
 
+[**Download for Windows x64**](https://github.com/vtstv/libmpv-light/releases/latest/download/libmpv-light-windows-x64.zip) · [Release notes](https://github.com/vtstv/libmpv-light/releases/latest) · [SHA256SUMS](https://github.com/vtstv/libmpv-light/releases/latest/download/SHA256SUMS)
+
+Extract the ZIP and place `libmpv-2.dll` next to your 64-bit player. Keep the
+license notices when redistributing. This is a shared library, with no standalone
+player or installer. To check the archive in PowerShell, compare the result of
+`Get-FileHash .\libmpv-light-windows-x64.zip -Algorithm SHA256` with its entry in
+`SHA256SUMS`.
+
 [Build from source](#build-from-source) · [Integration](#integration) · [Verification](#verification) · [Upstream README](README.upstream.md)
 
 | Windows x64 runtime | DLL size | MiB |
@@ -72,6 +80,19 @@ compiler logs there. Set `JOBS` to control parallelism.
 The build stops if the stripped DLL exceeds **50,000,000 bytes**. Toolchain
 paths and build environments can affect the output hash. Use the checksum
 generated with your own build to verify copies.
+
+## Continuous integration
+
+[GitHub Actions](https://github.com/vtstv/libmpv-light/actions/workflows/light.yml)
+builds the runtime on Ubuntu and tests the packaged DLL on Windows. The workflow
+runs on pushes and pull requests to `codex/iptv-windows`, tags matching
+`light-v*`, and manual dispatch. The Windows job checks the checksum, size and
+client API, then decodes a generated YUV clip and captures a PNG.
+
+Each build produces `libmpv-light-windows-x64.zip`, `libmpv-light-sources.zip`
+and `SHA256SUMS`. The source bundle contains this fork at the build revision,
+FFmpeg and MSYS2 dependency sources. CI artifacts expire after 14 days.
+Publishing a [release](https://github.com/vtstv/libmpv-light/releases) is a separate step.
 
 ## Integration
 

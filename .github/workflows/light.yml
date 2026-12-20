@@ -1,0 +1,57 @@
+# Copyright (c) Murr http://github.com/vtstv
+name: libmpv Light
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/iptv-windows]
+    tags: ['light-v*']
+  pull_request:
+    branches: [codex/iptv-windows]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config nasm python3-venv
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/light"
+          "$RUNNER_TEMP/light/bin/pip" install meson==1.12.1 ninja==1.13.2 zstandard==0.26.0
+      - name: Cross-compile and package
+        run: |
+          source "$RUNNER_TEMP/light/bin/activate"
+          bash iptv/build.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: libmpv-light-windows-x64
+          path: |
+            out/windows-x64/*.zip
+            out/windows-x64/SHA256SUMS
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+
+  windows:
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: libmpv-light-windows-x64
+          path: out
+      - name: Check DLL, decode video and capture PNG
+        run: |
+          Expand-Archive out/libmpv-light-windows-x64.zip out/runtime
+          python iptv/smoke.py out/runtime

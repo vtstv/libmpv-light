@@ -42,10 +42,11 @@ sources = [
      "8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac"),
 ]
 
-for name, url, sha in sources:
-    fetch(url, sha, Path(name))
-    subprocess.run(["tar", "xf", name], check=True)
+if __name__ == "__main__":
+    for name, url, sha in sources:
+        fetch(url, sha, Path(name))
+        subprocess.run(["tar", "xf", name], check=True)
 
-lock = Path(__file__).with_name("msys.lock").read_text().splitlines()
-with ThreadPoolExecutor(8) as pool:
-    list(pool.map(package, (s for s in lock if s and not s.startswith("#"))))
+    lock = Path(__file__).with_name("msys.lock").read_text().splitlines()
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(package, (s for s in lock if s and not s.startswith("#"))))
